@@ -31,7 +31,7 @@ export const TARGETS = [
 // ClinicalTrials.gov API v2 (인증키 없음). 한 페이지 최대 1,000건.
 export const CTGOV_API = 'https://clinicaltrials.gov/api/v2/studies';
 export const CTGOV_STUDY = id => `https://clinicaltrials.gov/study/${id}`;
-// 성분이 중재(intervention)에 들어 있고, 본문 어딘가에 바이오시밀러 관련 단어가 있는 시험만 받습니다
+// 바이오시밀러 관련 단어. 검색으로 넓게 받은 뒤 aggregate.mjs에서 관련성 규칙으로 다시 거릅니다
 export const CTGOV_TERM = 'biosimilar OR biosimilars OR biosimilarity OR "proposed biosimilar" OR "similar biotherapeutic"';
 export const PAGE = 1000;
 

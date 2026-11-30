@@ -11,8 +11,8 @@ for (const t of TARGETS) {
   let token = '', n = 0, total = null;
   do {
     const q = new URLSearchParams({
-      'query.intr': t.inn,
-      'query.term': CTGOV_TERM,
+      // 성분명과 바이오시밀러 관련 단어가 기록 어딘가에 함께 있는 시험 (개발 코드로만 등록된 시험도 잡기 위해 중재 필드로 제한하지 않음)
+      'query.term': `${t.inn} AND (${CTGOV_TERM})`,
       pageSize: String(PAGE),
       countTotal: 'true',
       format: 'json',

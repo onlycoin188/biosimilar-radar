@@ -334,8 +334,8 @@ export default function Dashboard({ D }) {
         <Card className="p-5">
           <ol className="grid gap-4 sm:grid-cols-4">
             {[
-              [CloudDownload, '수집', `GitHub Actions가 매일 09:00(KST) ClinicalTrials.gov API v2에서 성분별로 "biosimilar" 관련 시험을 받습니다.`],
-              [ListChecks, '검증', `등록 번호·상태 형식을 확인하고, 전체 건수가 30% 넘게 줄거나 성분 하나가 0건이 되면 화면을 바꾸지 않고 멈춥니다.`],
+              [CloudDownload, '수집', `GitHub Actions가 매일 09:00(KST) ClinicalTrials.gov API v2에서 성분명과 "biosimilar"가 함께 나오는 시험을 받습니다.`],
+              [ListChecks, '검증', '항암 병용 시험처럼 약물 별칭에만 단어가 걸린 시험을 걸러 냅니다. 전체 건수가 30% 넘게 줄거나 성분 하나가 0건이 되면 화면을 바꾸지 않고 멈춥니다.'],
               [GitCompareArrows, '변경 감지', '전날 기록과 비교해 새로 잡힌 시험과 상태가 바뀐 시험을 남깁니다.'],
               [Rocket, '배포', '바뀐 날에만 커밋하고, Vercel이 정적 페이지로 다시 만듭니다. 방문할 때 API를 부르지 않습니다.'],
             ].map(([Icon, t, d], i) => (
@@ -346,7 +346,7 @@ export default function Dashboard({ D }) {
             ))}
           </ol>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-slate-100 pt-4 text-[13.5px] text-slate-600">
-            <span>이번 수집: 정상 <b className="tabular-nums text-slate-900">{fmt(meta.total)}</b>건 · 형식 오류로 제외 <b className="tabular-nums text-slate-900">{fmt(meta.dropped)}</b>건</span>
+            <span>이번 수집: 받은 <b className="tabular-nums text-slate-900">{fmt(meta.received)}</b>건 → 관련 <b className="tabular-nums text-slate-900">{fmt(meta.total)}</b>건 · 형식 오류로 제외 <b className="tabular-nums text-slate-900">{fmt(meta.dropped)}</b>건</span>
             <span>마지막 화면 갱신 {kstTime(meta.builtAt)}</span>
           </div>
           {meta.warnings.length > 0 && (
@@ -359,7 +359,7 @@ export default function Dashboard({ D }) {
 
       <footer className="mt-10 border-t border-slate-200 pt-5 text-[13px] leading-relaxed text-slate-500">
         ClinicalTrials.gov 공개 데이터로 만든 개인 포트폴리오이며 특정 기업과 관계가 없습니다. 검색어로 모은 결과라 바이오시밀러와 직접 관련 없는 시험이 섞이거나 빠진 시험이 있을 수 있습니다.
-        검색 조건: 중재(intervention)에 성분명 포함 + 본문에 {meta.term}.
+        검색 조건: 성분명 AND ({meta.term}). 받은 {fmt(meta.received)}건 중 제목·중재약·요약을 보고 바이오시밀러 시험이 아닌 {fmt(meta.offTopic)}건을 뺐습니다.
         {' '}<a href={meta.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-slate-700">API 문서</a>
       </footer>
     </main>

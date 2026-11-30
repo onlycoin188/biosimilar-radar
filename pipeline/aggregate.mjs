@@ -42,14 +42,26 @@ function studyKind(s) {
 }
 
 const VALID_STATUS = new Set([...ACTIVE, 'COMPLETED', 'TERMINATED', 'WITHDRAWN', 'SUSPENDED', 'UNKNOWN', 'AVAILABLE', 'NO_LONGER_AVAILABLE', 'TEMPORARILY_NOT_AVAILABLE', 'APPROVED_FOR_MARKETING', 'WITHHELD']);
-let dropped = 0;
+// 관련성 규칙: 항암 병용 시험처럼 "biosimilar"가 약물 별칭에만 들어간 시험을 빼기 위한 것
+const BIO = /biosimilar|biosimilarity|similar biotherapeutic/i;
+const COMPARE = /compar|equivalen|similar|pharmacokinetic|versus|\bvs\b|switch|interchangeab|bioequivalen/i;
+let dropped = 0, offTopic = 0, noInn = 0;
 const studies = [];
-for (const { inns, study } of raw.rows) {
+for (let { inns, study } of raw.rows) {
   const p = study?.protocolSection ?? {};
   const id = p.identificationModule?.nctId;
   const status = p.statusModule?.overallStatus;
   if (!/^NCT\d{8}$/.test(id ?? '') || !VALID_STATUS.has(status)) { dropped++; continue; }
   const ivs = p.armsInterventionsModule?.interventions ?? [];
+  const head = `${p.identificationModule?.briefTitle ?? ''} ${p.identificationModule?.officialTitle ?? ''} ${p.identificationModule?.acronym ?? ''}`;
+  const summary = p.descriptionModule?.briefSummary ?? '';
+  const ivNames = ivs.map(i => i.name);
+  const ivCodes = devCodes(ivNames);
+  const relevant = BIO.test(head) || (ivCodes.length && COMPARE.test(head)) || (BIO.test(summary) && (ivCodes.length || COMPARE.test(head)));
+  if (!relevant) { offTopic++; continue; }
+  const hay = `${head} ${summary} ${ivNames.join(' ')} ${ivs.flatMap(i => i.otherNames ?? []).join(' ')}`.toLowerCase();
+  inns = inns.filter(i => hay.includes(i));
+  if (!inns.length) { noInn++; continue; }
   const s = {
     id,
     inns: TARGETS.map(t => t.inn).filter(i => inns.includes(i)),
@@ -68,7 +80,7 @@ for (const { inns, study } of raw.rows) {
     pcd: ymd(p.statusModule?.primaryCompletionDateStruct?.date),
     updated: ymd(p.statusModule?.lastUpdatePostDateStruct?.date),
   };
-  s.codes = devCodes([...ivs.map(i => i.name), ...ivs.flatMap(i => i.otherNames ?? []), s.title, p.identificationModule?.acronym]);
+  s.codes = devCodes([...ivNames, s.title, p.identificationModule?.acronym]);
   s.kind = studyKind(s);
   if (!s.posted) { dropped++; continue; }
   studies.push(s);
@@ -150,6 +162,8 @@ const out = {
     total: studies.length,
     active: studies.filter(isActive).length,
     dropped,
+    offTopic,
+    received: raw.rows.length,
     warnings,
     term: CTGOV_TERM,
     source: 'ClinicalTrials.gov API v2',
@@ -168,7 +182,7 @@ const changed = JSON.stringify({ ...out, meta: { ...out.meta, builtAt: 0, fetche
 if (changed || !fs.existsSync(OUT_FILE)) writeJson(OUT_FILE, out, 0);
 
 console.log(`## 바이오시밀러 임상 수집 결과 (${today})`);
-console.log(`- 정상 ${studies.length}건 · 진행 중 ${out.meta.active}건 · 제외 ${dropped}건`);
+console.log(`- 수신 ${raw.rows.length}건 → 관련 ${studies.length}건 (진행 중 ${out.meta.active}) · 관련성 낮아 제외 ${offTopic}건 · 성분 불일치 ${noInn}건 · 형식 오류 ${dropped}건`);
 console.log(`- 이번 실행에서 찾은 변화: ${events.filter(e => e.date === today).length}건${first ? ' (첫 실행이라 기준선만 기록)' : ''}`);
 for (const t of targets) console.log(`- ${t.inn}: ${t.total}건 (진행 중 ${t.active})`);
 for (const w of warnings) console.log(`- 경고: ${w}`);
