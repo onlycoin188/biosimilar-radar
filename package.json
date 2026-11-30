@@ -6,7 +6,7 @@
   "scripts": {
     "fetch": "node pipeline/fetch.mjs",
     "aggregate": "node pipeline/aggregate.mjs",
-    "data": "node pipeline/fetch.mjs && node pipeline/aggregate.mjs",
+    "data": "node pipeline/fetch.mjs && node pipeline/fetch-mfds.mjs && node pipeline/aggregate.mjs",
     "dev": "next dev",
     "build": "next build"
   },

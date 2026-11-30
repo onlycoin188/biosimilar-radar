@@ -2,8 +2,8 @@
 
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-  /* 시리즈 색: 임상 = indigo-600 (한 지표만 쓰므로 한 색) */
-  --color-trial: #4f46e5;
+  /* 포인트 색: 바이오 제약 느낌의 딥 틸 (teal-700). 한 지표만 쓰므로 한 색 */
+  --color-trial: #0f766e;
 }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }

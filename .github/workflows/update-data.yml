@@ -30,6 +30,13 @@ jobs:
           done
           exit 1
 
+      # 국내 허가는 보조 데이터라 실패해도 임상 화면 갱신은 계속합니다
+      - name: 국내 허가 수집 (식약처, 실패해도 계속)
+        continue-on-error: true
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: node pipeline/fetch-mfds.mjs
+
       - name: 검증·분류·변경 감지
         run: node pipeline/aggregate.mjs | tee -a "$GITHUB_STEP_SUMMARY"
 

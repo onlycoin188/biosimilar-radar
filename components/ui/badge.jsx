@@ -7,8 +7,8 @@ const variants = {
   danger: 'border-transparent bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/15',
   warn: 'border-transparent bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-600/20',
   success: 'border-transparent bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
-  info: 'border-transparent bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/15',
-  new: 'border-transparent bg-indigo-600 text-white',
+  info: 'border-transparent bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-600/15',
+  new: 'border-transparent bg-teal-600 text-white',
 };
 
 export function Badge({ className, variant = 'default', ...props }) {

@@ -159,6 +159,41 @@ const sponsors = [...sponsorMap.values()].sort((a, b) => b.n - a.n).slice(0, 12)
 const kinds = {};
 for (const s of studies) kinds[s.kind] = (kinds[s.kind] ?? 0) + 1;
 
+// 국내 허가 (식약처). 이번 실행에서 못 받았으면 지난 화면의 값을 그대로 둡니다
+function buildDomestic() {
+  const m = readJson(path.join(RAW_DIR, 'mfds.json'));
+  if (!m) return prevOut?.domestic ?? null;
+  const brandOf = Object.fromEntries(TARGETS.map(t => [t.inn, new RegExp(t.brands.join('|'), 'i')]));
+  const items = m.items
+    .filter(it => String(it.ITEM_INGR_NAME ?? '').toLowerCase().includes(it.inn))
+    .map(it => ({
+      seq: it.ITEM_SEQ,
+      inn: it.inn,
+      name: clean(String(it.ITEM_NAME ?? '').replace(/\(.*$/, '')),
+      fullName: clean(it.ITEM_NAME),
+      eng: clean(it.ITEM_ENG_NAME),
+      company: clean(it.ENTP_NAME),
+      date: normDate(it.ITEM_PERMIT_DATE),
+      kind: it.PERMIT_KIND_CODE ?? '',
+      cancelled: (it.CANCEL_NAME ?? '정상') !== '정상',
+      original: brandOf[it.inn].test(`${it.ITEM_ENG_NAME ?? ''} ${it.ITEM_NAME ?? ''}`),
+    }))
+    .filter(it => it.date)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const live = items.filter(i => !i.cancelled);
+  return {
+    fetchedAt: m.fetchedAt,
+    total: live.length,
+    byTarget: TARGETS.map(t => {
+      const l = live.filter(i => i.inn === t.inn);
+      return { inn: t.inn, products: l.length, companies: new Set(l.map(i => i.company)).size, biosimilarCompanies: new Set(l.filter(i => !i.original).map(i => i.company)).size, latest: l[0]?.date ?? null };
+    }),
+    items: live,
+  };
+}
+const domestic = buildDomestic();
+if (domestic) console.log(`- 국내 허가(식약처): 정상 품목 ${domestic.total}건`);
+
 const byId = Object.fromEntries(studies.map(s => [s.id, s]));
 const out = {
   meta: {
@@ -180,13 +215,15 @@ const out = {
   years,
   targets,
   sponsors,
+  domestic,
   kinds: Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n })),
   events: events.filter(e => byId[e.id]).sort((a, b) => b.date.localeCompare(a.date)),
   studies: studies.map(({ official, studyType, sponsorClass, ...s }) => ({ ...s, url: CTGOV_STUDY(s.id) })),
 };
 
-const changed = JSON.stringify({ ...out, meta: { ...out.meta, builtAt: 0, fetchedAt: 0, today: 0 } }) !==
-  JSON.stringify(prevOut ? { ...prevOut, meta: { ...prevOut.meta, builtAt: 0, fetchedAt: 0, today: 0 } } : null);
+// 수집 시각만 바뀐 날은 커밋하지 않도록 시각 필드를 빼고 비교합니다
+const strip = o => o && { ...o, meta: { ...o.meta, builtAt: 0, fetchedAt: 0, today: 0 }, domestic: o.domestic && { ...o.domestic, fetchedAt: 0 } };
+const changed = JSON.stringify(strip(out)) !== JSON.stringify(strip(prevOut));
 if (changed || !fs.existsSync(OUT_FILE)) writeJson(OUT_FILE, out, 0);
 
 console.log(`## 바이오시밀러 임상 수집 결과 (${today})`);
