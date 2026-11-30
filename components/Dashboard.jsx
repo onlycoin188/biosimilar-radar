@@ -276,7 +276,7 @@ function Summary({ D, recent, prevYear, topActive, ko }) {
     <Card className="mt-4 p-5">
       <h2 className="flex items-center gap-2 text-[16px] font-semibold"><ListChecks className="size-4 text-teal-700" aria-hidden />한눈에 보기</h2>
       <ul className="mt-3 grid gap-2 text-[15px] leading-relaxed text-slate-700">
-        {lines.map((l, i) => <li key={i} className="flex gap-2"><span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-teal-600" />{l}</li>)}
+        {lines.map((l, i) => <li key={i} className="flex gap-2"><span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-teal-600" /><span className="min-w-0">{l}</span></li>)}
       </ul>
       <details className="group mt-4 border-t border-slate-100 pt-3">
         <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[14px] font-medium text-slate-700 hover:text-slate-900">
@@ -327,7 +327,7 @@ function Domestic({ dom, targets }) {
               <li key={it.seq} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-1 py-2.5 text-[14px]">
                 <span className="w-[84px] shrink-0 tabular-nums text-slate-500">{dot(it.date)}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="font-medium text-slate-900">{it.name}</span>
+                  <span className="break-all font-medium text-slate-900">{it.name}</span>
                   <span className="ml-1.5 text-[13px] text-slate-500">{it.company}</span>
                 </span>
                 <span className="flex gap-1">
