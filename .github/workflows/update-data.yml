@@ -4,8 +4,8 @@ name: 데이터 자동 갱신
 
 on:
   schedule:
-    # 매일 09:00(KST)
-    - cron: '0 0 * * *'
+    # 매일 10:11(KST) = 01:11(UTC)
+    - cron: '11 1 * * *'
   workflow_dispatch:
 
 permissions:

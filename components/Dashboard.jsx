@@ -236,7 +236,7 @@ function Events({ events, byId, since, ko }) {
       </CardHeader>
       <CardContent>
         {!events.length ? (
-          <p className="rounded-lg bg-slate-50 px-4 py-6 text-center text-[14px] text-slate-600">최근 변경 내역이 없습니다. 매일 09:00(KST) 자동 갱신</p>
+          <p className="rounded-lg bg-slate-50 px-4 py-6 text-center text-[14px] text-slate-600">최근 변경 내역이 없습니다. 매일 10:11(KST) 자동 갱신</p>
         ) : (
           <ul className="divide-y divide-slate-100">
             {events.slice(0, 20).map((e, i) => {
@@ -376,7 +376,7 @@ export default function Dashboard({ D }) {
         <div className="shrink-0 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[13.5px] shadow-sm">
           <div className="flex items-center gap-1.5 text-slate-600"><CloudDownload className="size-3.5" aria-hidden />데이터 기준</div>
           <div className="mt-0.5 font-semibold tabular-nums">{kstTime(meta.fetchedAt)} (KST)</div>
-          <div className="text-slate-500">ClinicalTrials.gov · 식약처 · 매일 09:00 갱신</div>
+          <div className="text-slate-500">ClinicalTrials.gov · 식약처 · 매일 10:11 갱신</div>
         </div>
       </header>
 
@@ -457,7 +457,7 @@ export default function Dashboard({ D }) {
         <Card className="p-5">
           <ol className="grid gap-4 sm:grid-cols-4">
             {[
-              [CloudDownload, '수집', '매일 09:00(KST) GitHub Actions 실행 · ClinicalTrials.gov 임상, 식약처 국내 허가 데이터 수집'],
+              [CloudDownload, '수집', '매일 10:11(KST) GitHub Actions 실행 · ClinicalTrials.gov 임상, 식약처 국내 허가 데이터 수집'],
               [ListChecks, '검증', '비관련 임상(병용약 사용 항암 시험 등) 규칙 기반 제외 · 규칙 누락 건은 사유 포함 수동 제외 목록 관리 · 전일 대비 30% 이상 감소 시 갱신 중단'],
               [GitCompareArrows, '변경 감지', '전일 기록 대비 신규 임상·상태 변경 자동 기록'],
               [Rocket, '배포', '변경 발생일에만 커밋 · Vercel 정적 페이지 자동 재배포 · 방문 시 API 호출 없음'],
