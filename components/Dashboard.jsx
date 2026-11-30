@@ -451,7 +451,7 @@ export default function Dashboard({ D }) {
           <ol className="grid gap-4 sm:grid-cols-4">
             {[
               [CloudDownload, '수집', `GitHub Actions가 매일 09:00(KST) ClinicalTrials.gov에서 바이오시밀러 시험을, 식약처 공공데이터에서 국내 허가 품목을 받습니다.`],
-              [ListChecks, '검증', '항암 병용 시험처럼 약물 별칭에만 단어가 걸린 시험을 걸러 냅니다. 전체 건수가 30% 넘게 줄거나 성분 하나가 0건이 되면 화면을 바꾸지 않고 멈춥니다.'],
+              [ListChecks, '검증', '바이오시밀러를 병용약으로만 쓴 항암 시험 등은 규칙으로 거르고, 규칙이 놓친 건은 직접 확인해 사유와 함께 제외 목록에 남깁니다. 건수가 30% 넘게 줄면 화면을 바꾸지 않고 멈춥니다.'],
               [GitCompareArrows, '변경 감지', '전날 기록과 비교해 새로 잡힌 시험과 상태가 바뀐 시험을 남깁니다.'],
               [Rocket, '배포', '바뀐 날에만 커밋하고, Vercel이 정적 페이지로 다시 만듭니다. 방문할 때 API를 부르지 않습니다.'],
             ].map(([Icon, t, d], i) => (
