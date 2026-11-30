@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  TARGETS, ACTIVE, CTGOV_STUDY, CTGOV_TERM, RAW_DIR, SEEN_FILE, OUT_FILE,
+  ROOT, TARGETS, ACTIVE, CTGOV_STUDY, CTGOV_TERM, RAW_DIR, SEEN_FILE, OUT_FILE,
   readJson, writeJson, normDate, clean, todayKst, addDays,
 } from './lib.mjs';
 
@@ -47,8 +47,9 @@ const BIO = /biosimilar|biosimilarity|similar biotherapeutic/i;
 const COMPARE = /compar|equivalen|similar|pharmacokinetic|versus|\bvs\b|switch|interchangeab|bioequivalen/i;
 const BRANDS = new RegExp(`\\b(${TARGETS.flatMap(t => t.brands).join('|')})\\b`, 'i');
 const SIMILAR = /\bsimilar|equivalen|compar/i;
-const COMBO = /combin|\bplus\b|\+|\bwith\b.*(chemo|sintilimab|camrelizumab|toripalimab|tislelizumab|atezolizumab)/i;
-let dropped = 0, offTopic = 0, noInn = 0, combo = 0;
+const COMBO = /combin|\bplus\b|\+|with or without|\bwith\b.*(chemo|sintilimab|camrelizumab|toripalimab|tislelizumab|atezolizumab)/i;
+const EXCLUDE = Object.fromEntries((readJson(path.join(ROOT, 'data/exclude.json'), []) ?? []).map(e => [e.id, e.reason]));
+let dropped = 0, offTopic = 0, noInn = 0, combo = 0, manual = 0;
 const studies = [];
 for (let { inns, study } of raw.rows) {
   const p = study?.protocolSection ?? {};
@@ -60,11 +61,15 @@ for (let { inns, study } of raw.rows) {
   const summary = p.descriptionModule?.briefSummary ?? '';
   const ivNames = ivs.map(i => i.name);
   const ivCodes = devCodes(ivNames);
-  // (1) 제목에 바이오시밀러가 있거나 (2) 중재약 개발 코드가 제목에 나오고 오리지널 제품명이나 동등성·유사성 언급이 있거나 (3) 요약에 바이오시밀러가 있고 제목에 오리지널 제품명이 있을 때만 남깁니다
+  // (1) 제목에 바이오시밀러가 있거나 (2) 중재약 개발 코드가 제목에 나오고 오리지널 제품명이나 동등성·유사성 언급이 있거나 (3) 요약에 바이오시밀러가 있고 제목에 오리지널 제품명과 비교 표현이 함께 있을 때만 남깁니다
   const codeInHead = ivCodes.some(c => head.toUpperCase().includes(c.toUpperCase()));
   const brandInHead = BRANDS.test(head);
-  const relevant = BIO.test(head) || (codeInHead && (brandInHead || SIMILAR.test(head))) || (BIO.test(summary) && brandInHead);
+  // (3)은 오리지널 제품명이 제목에 나와도 다른 약 시험일 수 있어(예: 'A 약을 B 약 다음에 투여') 비교 표현까지 있어야 인정합니다
+  const why = BIO.test(head) ? 'title' : (codeInHead && (brandInHead || SIMILAR.test(head))) ? 'code' : (BIO.test(summary) && brandInHead && SIMILAR.test(head)) ? 'summary' : null;
+  const relevant = !!why;
   if (!relevant) { offTopic++; continue; }
+  // 사람이 확인해 바이오시밀러 시험이 아니라고 판단한 것은 data/exclude.json에 사유와 함께 적어 둡니다
+  if (EXCLUDE[id]) { manual++; continue; }
   // 바이오시밀러를 병용약으로 쓴 항암 시험(예: 'A Plus Bevacizumab Biosimilar')은 개발 임상이 아니므로 뺍니다
   if (COMBO.test(head) && !SIMILAR.test(head) && !brandInHead) { combo++; continue; }
   const hay = `${head} ${summary} ${ivNames.join(' ')} ${ivs.flatMap(i => i.otherNames ?? []).join(' ')}`.toLowerCase();
@@ -90,6 +95,7 @@ for (let { inns, study } of raw.rows) {
   };
   s.codes = devCodes([...ivNames, s.title, p.identificationModule?.acronym]);
   s.kind = studyKind(s);
+  s.why = why;
   if (!s.posted) { dropped++; continue; }
   studies.push(s);
 }
@@ -205,7 +211,7 @@ const out = {
     total: studies.length,
     active: studies.filter(isActive).length,
     dropped,
-    offTopic: offTopic + combo,
+    offTopic: offTopic + combo + manual,
     received: raw.rows.length,
     warnings,
     term: CTGOV_TERM,
@@ -227,7 +233,7 @@ const changed = JSON.stringify(strip(out)) !== JSON.stringify(strip(prevOut));
 if (changed || !fs.existsSync(OUT_FILE)) writeJson(OUT_FILE, out, 0);
 
 console.log(`## 바이오시밀러 임상 수집 결과 (${today})`);
-console.log(`- 수신 ${raw.rows.length}건 → 관련 ${studies.length}건 (진행 중 ${out.meta.active}) · 관련성 낮아 제외 ${offTopic}건 · 병용 시험 제외 ${combo}건 · 성분 불일치 ${noInn}건 · 형식 오류 ${dropped}건`);
+console.log(`- 수신 ${raw.rows.length}건 → 관련 ${studies.length}건 (진행 중 ${out.meta.active}) · 관련성 낮아 제외 ${offTopic}건 · 병용 시험 제외 ${combo}건 · 수동 제외 ${manual}건 · 성분 불일치 ${noInn}건 · 형식 오류 ${dropped}건`);
 console.log(`- 이번 실행에서 찾은 변화: ${events.filter(e => e.date === today).length}건${first ? ' (첫 실행이라 기준선만 기록)' : ''}`);
 for (const t of targets) console.log(`- ${t.inn}: ${t.total}건 (진행 중 ${t.active})`);
 for (const w of warnings) console.log(`- 경고: ${w}`);
