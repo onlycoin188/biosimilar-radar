@@ -1,0 +1,3142 @@
+{
+ "trackingSince": "2026-11-30",
+ "studies": {
+  "NCT07944690": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07944092": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07923877": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07917754": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07913750": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07870278": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07857226": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07845604": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07844343": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT07844148": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07838974": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07836283": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07823491": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07783581": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07765433": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07746583": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07731789": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07729098": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07724457": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07716111": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07714421": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07709000": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07699107": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07689240": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07667335": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07662928": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07649304": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07634471": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07619599": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07612137": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07606521": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07601620": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07583810": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07581509": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07578116": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07578077": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07573436": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07572123": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07560488": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07527832": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT07504588": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07501052": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT07495930": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07489131": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07486843": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07475572": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07449234": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT07444710": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07425639": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07407920": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07393425": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07383441": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07365306": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07351513": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07331883": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07324824": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07301268": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07288034": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07275216": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07271355": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07254325": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT07246317": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07244614": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07235644": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT07235527": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT07224100": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07221890": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT07220187": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07220135": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07198074": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07187752": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07166406": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07162883": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT07147101": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07124936": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07124793": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT07108387": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07108127": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07097363": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07087860": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07077681": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07074756": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07061977": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07061964": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07037004": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07021495": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07017829": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07016399": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT07009470": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT07007767": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT06998797": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT06997497": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06997055": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06985706": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06973096": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06965114": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06949761": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT06918431": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06907082": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06905509": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06890884": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06886659": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06868433": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06863402": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06860490": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06859424": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06847724": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06847334": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT06839053": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06834373": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06824701": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06808685": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06799065": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06770582": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06764095": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06738368": {
+   "first": null,
+   "status": "SUSPENDED"
+  },
+  "NCT06738277": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06731270": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT06718933": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06717347": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06696768": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06687369": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06686394": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06667050": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06663319": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06654882": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06650709": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT06649331": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06643117": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT06636734": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06591273": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT06589804": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06580314": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06580054": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06572618": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06551064": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06543576": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06530251": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06528210": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT06524544": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06504966": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT06494345": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06492759": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06488664": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06488521": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06481553": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT06481215": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06481202": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06475508": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06439836": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06439693": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06422806": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06393751": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT06381154": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06370065": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT06350318": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06349980": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06348199": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06337318": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06334757": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT06324240": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06313268": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06310837": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06292286": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06291948": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06285019": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT06271018": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06251180": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06247722": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06247540": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT06242834": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06220032": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06211335": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06209619": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06199297": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06164275": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06160206": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06159790": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06153238": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06136897": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06100874": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT06096844": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06095427": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06092034": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06083844": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06083662": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06078696": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT06064864": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06043752": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT06038539": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT06031285": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT06016387": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05986786": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05985187": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05954143": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT05950334": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05947851": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05913817": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05886036": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05883176": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05876949": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05863195": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05853354": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05850546": {
+   "first": null,
+   "status": "NOT_YET_RECRUITING"
+  },
+  "NCT05846789": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05842213": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05803187": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05796245": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05786040": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05765357": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05749588": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05739981": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05734482": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05722353": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05720026": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05719389": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05717738": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05716334": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05713994": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05711628": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT05704400": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05696613": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05673200": {
+   "first": null,
+   "status": "SUSPENDED"
+  },
+  "NCT05668650": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05663268": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05637515": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05633771": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05632211": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05627635": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05624554": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05617430": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05609370": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05600686": {
+   "first": null,
+   "status": "SUSPENDED"
+  },
+  "NCT05598684": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05570825": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05530785": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05530057": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05527444": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05510063": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05507606": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05468320": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05457556": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05453500": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05446870": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05441475": {
+   "first": null,
+   "status": "ENROLLING_BY_INVITATION"
+  },
+  "NCT05427942": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05427305": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05424926": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05422794": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05419427": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05408845": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05406401": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05405725": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05395091": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05386524": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05376878": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05356897": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT05355155": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05353439": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT05346224": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05345236": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05341349": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT05338190": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05338086": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05332821": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05332496": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05327686": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05324774": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05324592": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05323955": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05319873": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05301530": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05301010": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05299073": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05282004": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05281471": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05269381": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05251662": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05245669": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05240859": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05238831": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT05232851": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05231122": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05211401": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05211323": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05199285": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT05190484": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05183984": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05172817": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05172258": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05169801": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05168475": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT05167643": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05164198": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05161806": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05156710": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05155293": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05126784": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05113511": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05101070": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05087030": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05073315": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05065554": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05063552": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05062421": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05053334": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05052528": {
+   "first": null,
+   "status": "SUSPENDED"
+  },
+  "NCT05051943": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05041842": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05040906": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05039801": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT05036005": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05032183": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT05029973": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05025800": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT05009017": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT05007106": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT05001880": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04990258": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04981509": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04978584": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04967508": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04954794": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04940299": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04936230": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04934072": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04930042": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04928573": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04924699": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04919629": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04889495": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04886531": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04872790": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04856787": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04850495": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04843943": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04843631": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04840602": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04837716": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04824092": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04812509": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04808739": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04799275": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04798326": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04796025": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04776850": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04772274": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04765111": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04761627": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04761614": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04759586": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04753216": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04752163": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04745949": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04744363": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04735861": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04721132": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04708418": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04688788": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04680962": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04674800": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04671667": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04670978": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04665765": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04664959": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04659044": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04655807": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04644406": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04626791": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04621318": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04609046": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04607980": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04607629": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04601389": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04595409": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04591275": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04587128": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04585152": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04581382": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04578639": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04576091": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04553692": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04548752": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04531865": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04527068": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04522167": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04491721": {
+   "first": null,
+   "status": "ENROLLING_BY_INVITATION"
+  },
+  "NCT04480463": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04466917": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04458610": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04453137": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04450329": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04439929": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04422171": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04421560": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04408989": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04404088": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04402580": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04383743": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04361279": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04329065": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04323956": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04285671": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04285268": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04284787": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04268771": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04267848": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04266249": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04246359": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04238663": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04238650": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04231877": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04227028": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04220008": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04216524": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04216316": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04215159": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04214249": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04214067": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04200547": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04197687": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04181333": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04181060": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04164082": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04164069": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04156828": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04155840": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04147026": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT04131322": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04126044": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT04121403": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04120246": {
+   "first": null,
+   "status": "SUSPENDED"
+  },
+  "NCT04115631": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT04108858": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04089514": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04058535": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04047797": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT04045782": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT04022239": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT04018599": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03994783": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03989037": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03988036": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03984448": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03983876": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03976102": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03974100": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03952403": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03943901": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03942887": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03942328": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT03919448": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03914612": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03906136": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03892655": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03890445": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03885089": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03885037": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03884439": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03882424": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03878524": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03873818": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03864419": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03856216": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03854474": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03849404": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03849313": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03811418": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT03808610": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03793179": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03775824": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03766607": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT03755141": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03749018": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03742258": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03729674": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03712605": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03710772": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03704714": {
+   "first": null,
+   "status": "SUSPENDED"
+  },
+  "NCT03704363": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03698383": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03698019": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03662919": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03645876": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03602586": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03588533": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03587311": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03579927": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT03579823": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03576547": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03574779": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03564340": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT03518112": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03505762": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03500328": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03488225": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03478111": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03452501": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03445845": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03440567": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03432741": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03425656": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03418038": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT03401853": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03396926": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03390686": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03382574": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03365882": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03364348": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03362736": {
+   "first": null,
+   "status": "NO_LONGER_AVAILABLE"
+  },
+  "NCT03357939": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03355872": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03348046": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03321643": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03309878": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03308357": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03304639": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03296163": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03293654": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03293108": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03273192": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03269552": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03267433": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03266471": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03259503": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03259074": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03247673": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03244384": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03242239": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03232307": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT03220022": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03218072": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03203525": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03199885": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03192878": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03181100": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03179904": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03175432": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03147612": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03141684": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03136146": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT03131700": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT03126630": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03115762": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03101748": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03096782": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03084237": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03083990": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03074513": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03063632": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03061838": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03054259": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT03030378": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT03023046": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03019640": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT03016260": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT03013504": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02998398": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02997228": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02990806": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02974621": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02971501": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02965716": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02960646": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02954874": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02954172": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02936752": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02927353": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02925338": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02923739": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02921269": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02921256": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02907918": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02900976": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02877303": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT02873195": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02853318": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02847559": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02839707": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02833701": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02829424": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02827877": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02787239": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02779283": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02775851": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02774681": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02771795": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02762955": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02762838": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02762812": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02754882": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02747043": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02744196": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02728934": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02727803": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT02722044": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02714322": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02698254": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02660710": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02654119": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02636322": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02628405": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT02617485": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02605642": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02595866": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02581345": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02541565": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02539368": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02538926": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT02532257": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02514772": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02506153": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02481310": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT02472912": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02470091": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02469987": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02468791": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02465060": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02456857": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02453672": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02452151": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT02450981": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT02446457": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02427620": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02420717": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02419495": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02405780": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02395055": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02364713": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02359565": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02339922": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02320292": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT02312245": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02298959": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02292758": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02268045": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02237729": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02219737": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02210117": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02199184": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02194738": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02187744": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02167139": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02160015": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02158520": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02152943": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02149524": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02148640": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02142803": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02135874": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02100917": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02069704": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02048813": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02036723": {
+   "first": null,
+   "status": "WITHDRAWN"
+  },
+  "NCT02031991": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02020707": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02016105": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02015156": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT02007044": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02003222": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT02003209": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01965132": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT01959698": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01950390": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01936181": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01933516": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01922921": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01903330": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT01897441": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT01886872": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01880567": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01870986": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01856192": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01848028": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT01844804": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01829568": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01764022": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01763645": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01759030": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01750073": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01749384": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01729806": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01727089": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01701986": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01701232": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01695941": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01684397": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01670877": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01664910": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01664182": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01648348": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01619761": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT01609790": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01608087": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01603264": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01571219": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01571206": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01552434": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT01534949": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT01534884": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01532089": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01473628": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01459380": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01434472": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT01434303": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01424982": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01419665": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01383343": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01381692": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01369849": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01326702": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01318317": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01305213": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01275677": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01236560": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01229943": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01222715": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01217437": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01208103": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01198158": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT01196390": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01193842": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01167712": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01145495": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01097746": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01097057": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01081262": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT01076556": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT01035463": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01012297": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT01010126": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT01005329": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00992446": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00989651": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00977574": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT00972478": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT00951496": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00946712": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT00942331": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00886691": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00884741": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00880815": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00861705": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00785291": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00770809": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00769379": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00764517": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00748657": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00695786": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00654732": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00602459": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00601900": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00588770": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT00569127": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT00565851": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT00513292": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00477412": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00439556": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00438880": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00433511": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT00433381": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00412594": {
+   "first": null,
+   "status": "RECRUITING"
+  },
+  "NCT00408694": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00397982": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00387751": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00381797": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00378703": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00369122": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00334815": {
+   "first": null,
+   "status": "ACTIVE_NOT_RECRUITING"
+  },
+  "NCT00324987": {
+   "first": null,
+   "status": "TERMINATED"
+  },
+  "NCT00324805": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00321685": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00293475": {
+   "first": null,
+   "status": "UNKNOWN"
+  },
+  "NCT00262847": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00238420": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00217737": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00126490": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00104858": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00096278": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00072566": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00054132": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00006089": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00005970": {
+   "first": null,
+   "status": "COMPLETED"
+  },
+  "NCT00003820": {
+   "first": null,
+   "status": "COMPLETED"
+  }
+ },
+ "events": []
+}
