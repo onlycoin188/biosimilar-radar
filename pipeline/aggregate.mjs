@@ -46,7 +46,7 @@ const VALID_STATUS = new Set([...ACTIVE, 'COMPLETED', 'TERMINATED', 'WITHDRAWN',
 const BIO = /biosimilar|biosimilarity|similar biotherapeutic/i;
 const COMPARE = /compar|equivalen|similar|pharmacokinetic|versus|\bvs\b|switch|interchangeab|bioequivalen/i;
 const BRANDS = new RegExp(`\\b(${TARGETS.flatMap(t => t.brands).join('|')})\\b`, 'i');
-const SIMILAR = /\bsimilar|equivalen|pharmacokinetic/i;
+const SIMILAR = /\bsimilar|equivalen|compar/i;
 const COMBO = /combin|\bplus\b|\+|\bwith\b.*(chemo|sintilimab|camrelizumab|toripalimab|tislelizumab|atezolizumab)/i;
 let dropped = 0, offTopic = 0, noInn = 0, combo = 0;
 const studies = [];
@@ -60,10 +60,10 @@ for (let { inns, study } of raw.rows) {
   const summary = p.descriptionModule?.briefSummary ?? '';
   const ivNames = ivs.map(i => i.name);
   const ivCodes = devCodes(ivNames);
-  // (1) 제목에 바이오시밀러가 있거나 (2) 중재약 개발 코드가 제목에 나오고 오리지널 제품명이나 동등성·유사성 언급이 있거나 (3) 요약에 바이오시밀러가 있고 제목에 개발 코드나 오리지널 제품명이 있을 때만 남깁니다
+  // (1) 제목에 바이오시밀러가 있거나 (2) 중재약 개발 코드가 제목에 나오고 오리지널 제품명이나 동등성·유사성 언급이 있거나 (3) 요약에 바이오시밀러가 있고 제목에 오리지널 제품명이 있을 때만 남깁니다
   const codeInHead = ivCodes.some(c => head.toUpperCase().includes(c.toUpperCase()));
   const brandInHead = BRANDS.test(head);
-  const relevant = BIO.test(head) || (codeInHead && (brandInHead || SIMILAR.test(head))) || (BIO.test(summary) && (codeInHead || brandInHead));
+  const relevant = BIO.test(head) || (codeInHead && (brandInHead || SIMILAR.test(head))) || (BIO.test(summary) && brandInHead);
   if (!relevant) { offTopic++; continue; }
   // 바이오시밀러를 병용약으로 쓴 항암 시험(예: 'A Plus Bevacizumab Biosimilar')은 개발 임상이 아니므로 뺍니다
   if (COMBO.test(head) && !SIMILAR.test(head) && !brandInHead) { combo++; continue; }
