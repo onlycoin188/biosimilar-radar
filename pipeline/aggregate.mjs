@@ -1,0 +1,175 @@
+// 2단계: 받은 원본을 검증하고, 시험 유형을 나누고, 지난 실행과 비교해 바뀐 점을 찾은 뒤 화면용 JSON을 만듭니다.
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  TARGETS, ACTIVE, CTGOV_STUDY, CTGOV_TERM, RAW_DIR, SEEN_FILE, OUT_FILE,
+  readJson, writeJson, normDate, clean, todayKst, addDays,
+} from './lib.mjs';
+
+const raw = readJson(path.join(RAW_DIR, 'ctgov.json'));
+if (!raw) { console.error('data/raw/ctgov.json이 없습니다. 먼저 npm run fetch를 실행하세요.'); process.exit(1); }
+
+const today = todayKst();
+const prevOut = readJson(OUT_FILE);
+const warnings = [];
+
+// ── 1. 정규화 ───────────────────────────────────────────
+// 날짜는 '2024-03' 처럼 월까지만 오는 경우가 있어 1일로 채웁니다
+const ymd = s => (s && /^\d{4}-\d{2}$/.test(s) ? `${s}-01` : normDate(s));
+
+// 개발 코드 추출 (예: CT-P13, SB17, ABP 654, AVT04). 질환·표적 이름은 뺍니다.
+const NOT_CODE = new Set(['HER2', 'IL-6', 'IL-12', 'IL-17', 'IL-17A', 'IL-23', 'COVID-19', 'CD20', 'CD19', 'TNF', 'VEGF', 'PD-1', 'PD-L1', 'IGE', 'RANKL', 'HIV-1', 'H1N1', 'TYPE 2', 'IV', 'SC', 'G1', 'G2']);
+function devCodes(texts) {
+  const out = new Set();
+  for (const t of texts) {
+    for (const m of String(t ?? '').matchAll(/\b([A-Z]{1,5}(?:[- ]?[A-Z]{1,2})?[- ]?\d{2,8}[A-Z]?\d?)\b/g)) {
+      const c = m[1].replace(/\s+/g, ' ').trim();
+      if (NOT_CODE.has(c.toUpperCase()) || /^(NCT|EUDRACT|PHASE)/i.test(c) || /^\d/.test(c)) continue;
+      out.add(c);
+    }
+  }
+  return [...out].slice(0, 3);
+}
+
+// 시험 유형: 순서대로 먼저 걸리는 것 하나
+function studyKind(s) {
+  const t = `${s.title} ${s.official}`.toLowerCase();
+  if (s.studyType === 'OBSERVATIONAL') return '실사용·관찰';
+  if (/switch|interchangeab|transition|alternat/.test(t)) return '교체 투여';
+  if (/pharmacokinetic|\bpk\b|bioequivalence/.test(t) || (s.phases.includes('PHASE1') && !s.phases.includes('PHASE3'))) return 'PK 비교';
+  if (/equivalen|compar|similar|versus|\bvs\b/.test(t)) return '효능 비교';
+  return '기타';
+}
+
+const VALID_STATUS = new Set([...ACTIVE, 'COMPLETED', 'TERMINATED', 'WITHDRAWN', 'SUSPENDED', 'UNKNOWN', 'AVAILABLE', 'NO_LONGER_AVAILABLE', 'TEMPORARILY_NOT_AVAILABLE', 'APPROVED_FOR_MARKETING', 'WITHHELD']);
+let dropped = 0;
+const studies = [];
+for (const { inns, study } of raw.rows) {
+  const p = study?.protocolSection ?? {};
+  const id = p.identificationModule?.nctId;
+  const status = p.statusModule?.overallStatus;
+  if (!/^NCT\d{8}$/.test(id ?? '') || !VALID_STATUS.has(status)) { dropped++; continue; }
+  const ivs = p.armsInterventionsModule?.interventions ?? [];
+  const s = {
+    id,
+    inns: TARGETS.map(t => t.inn).filter(i => inns.includes(i)),
+    title: clean(p.identificationModule?.briefTitle),
+    official: clean(p.identificationModule?.officialTitle),
+    status,
+    studyType: p.designModule?.studyType ?? '',
+    phases: p.designModule?.phases ?? [],
+    enroll: p.designModule?.enrollmentInfo?.count ?? null,
+    sponsor: clean(p.sponsorCollaboratorsModule?.leadSponsor?.name),
+    sponsorClass: p.sponsorCollaboratorsModule?.leadSponsor?.class ?? '',
+    conditions: (p.conditionsModule?.conditions ?? []).slice(0, 4).map(clean),
+    countries: [...new Set((p.contactsLocationsModule?.locations ?? []).map(l => l.country).filter(Boolean))],
+    posted: ymd(p.statusModule?.studyFirstPostDateStruct?.date),
+    start: ymd(p.statusModule?.startDateStruct?.date),
+    pcd: ymd(p.statusModule?.primaryCompletionDateStruct?.date),
+    updated: ymd(p.statusModule?.lastUpdatePostDateStruct?.date),
+  };
+  s.codes = devCodes([...ivs.map(i => i.name), ...ivs.flatMap(i => i.otherNames ?? []), s.title, p.identificationModule?.acronym]);
+  s.kind = studyKind(s);
+  if (!s.posted) { dropped++; continue; }
+  studies.push(s);
+}
+studies.sort((a, b) => b.posted.localeCompare(a.posted) || b.id.localeCompare(a.id));
+
+// ── 2. 검증: 이상하면 기존 화면을 덮어쓰지 않고 실패로 끝냅니다 ──────
+const fail = msg => { console.error(`검증 실패: ${msg}\n기존 dashboard.json을 유지합니다.`); process.exit(1); };
+if (!studies.length) fail('정상 행이 0건입니다.');
+if (dropped > studies.length * 0.05) fail(`형식이 맞지 않는 행이 ${dropped}건으로 5%를 넘습니다.`);
+const prevTotal = prevOut?.meta?.total;
+if (prevTotal && studies.length < prevTotal * 0.7) fail(`전체 건수가 ${prevTotal} → ${studies.length}건으로 30% 넘게 줄었습니다.`);
+for (const t of TARGETS) {
+  const n = studies.filter(s => s.inns.includes(t.inn)).length;
+  const before = prevOut?.targets?.find(x => x.inn === t.inn)?.total;
+  if (before >= 5 && n === 0) fail(`${t.inn} 건수가 ${before} → 0건이 됐습니다.`);
+  if (!n) warnings.push(`${t.inn}: 검색 결과 0건`);
+  const api = raw.perTarget?.[t.inn];
+  if (api?.total != null && api.received !== api.total) warnings.push(`${t.inn}: API 집계 ${api.total}건 중 ${api.received}건만 수신`);
+}
+
+// ── 3. 변경 감지: 지난 실행 기록과 비교 ─────────────────────
+const state = readJson(SEEN_FILE, null);
+const first = !state;
+const seen = state?.studies ?? {};
+let events = state?.events ?? [];
+for (const s of studies) {
+  const was = seen[s.id];
+  if (!was) {
+    if (!first) events.push({ date: today, id: s.id, type: 'new' });
+    seen[s.id] = { first: first ? null : today, status: s.status };
+  } else if (was.status !== s.status) {
+    events.push({ date: today, id: s.id, type: 'status', from: was.status, to: s.status });
+    was.status = s.status;
+  }
+  s.firstSeen = seen[s.id].first;
+}
+events = events.filter(e => e.date >= addDays(today, -180));
+const trackingSince = state?.trackingSince ?? today;
+writeJson(SEEN_FILE, { trackingSince, studies: seen, events });
+
+// ── 4. 화면용 집계 ─────────────────────────────────────
+const isActive = s => ACTIVE.includes(s.status);
+const y0 = Number(today.slice(0, 4)) - 9;
+const years = Array.from({ length: 10 }, (_, i) => y0 + i);
+
+const targets = TARGETS.map(t => {
+  const list = studies.filter(s => s.inns.includes(t.inn));
+  const byYear = years.map(y => list.filter(s => Number(s.posted.slice(0, 4)) === y).length);
+  return {
+    ...t,
+    total: list.length,
+    active: list.filter(isActive).length,
+    recent365: list.filter(s => s.posted >= addDays(today, -365)).length,
+    sponsors: new Set(list.filter(isActive).map(s => s.sponsor)).size,
+    byYear,
+  };
+});
+
+const sponsorMap = new Map();
+for (const s of studies.filter(isActive)) {
+  const m = sponsorMap.get(s.sponsor) ?? { name: s.sponsor, n: 0, inns: new Set(), cls: s.sponsorClass };
+  m.n++; s.inns.forEach(i => m.inns.add(i));
+  sponsorMap.set(s.sponsor, m);
+}
+const sponsors = [...sponsorMap.values()].sort((a, b) => b.n - a.n).slice(0, 12).map(m => ({ ...m, inns: [...m.inns] }));
+
+const kinds = {};
+for (const s of studies) kinds[s.kind] = (kinds[s.kind] ?? 0) + 1;
+
+const byId = Object.fromEntries(studies.map(s => [s.id, s]));
+const out = {
+  meta: {
+    title: '바이오시밀러 임상 레이더',
+    fetchedAt: raw.fetchedAt,
+    builtAt: new Date().toISOString(),
+    today,
+    trackingSince,
+    total: studies.length,
+    active: studies.filter(isActive).length,
+    dropped,
+    warnings,
+    term: CTGOV_TERM,
+    source: 'ClinicalTrials.gov API v2',
+    sourceUrl: 'https://clinicaltrials.gov/data-api/api',
+  },
+  years,
+  targets,
+  sponsors,
+  kinds: Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n })),
+  events: events.filter(e => byId[e.id]).sort((a, b) => b.date.localeCompare(a.date)),
+  studies: studies.map(({ official, studyType, sponsorClass, ...s }) => ({ ...s, url: CTGOV_STUDY(s.id) })),
+};
+
+const changed = JSON.stringify({ ...out, meta: { ...out.meta, builtAt: 0, fetchedAt: 0, today: 0 } }) !==
+  JSON.stringify(prevOut ? { ...prevOut, meta: { ...prevOut.meta, builtAt: 0, fetchedAt: 0, today: 0 } } : null);
+if (changed || !fs.existsSync(OUT_FILE)) writeJson(OUT_FILE, out, 0);
+
+console.log(`## 바이오시밀러 임상 수집 결과 (${today})`);
+console.log(`- 정상 ${studies.length}건 · 진행 중 ${out.meta.active}건 · 제외 ${dropped}건`);
+console.log(`- 이번 실행에서 찾은 변화: ${events.filter(e => e.date === today).length}건${first ? ' (첫 실행이라 기준선만 기록)' : ''}`);
+for (const t of targets) console.log(`- ${t.inn}: ${t.total}건 (진행 중 ${t.active})`);
+for (const w of warnings) console.log(`- 경고: ${w}`);
+console.log(changed ? '- 화면 데이터 갱신' : '- 화면 데이터 변경 없음');
