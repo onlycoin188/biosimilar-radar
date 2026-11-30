@@ -32,14 +32,20 @@ const StatusBadge = ({ s }) => <Badge variant={STATUS[s]?.[1] ?? 'outline'}>{sta
 const PHASE = { EARLY_PHASE1: '초기 1상', PHASE1: '1상', PHASE2: '2상', PHASE3: '3상', PHASE4: '4상', NA: '' };
 // 시험 유형을 처음 보는 사람도 알 수 있게 풀어 쓴 이름
 export const KIND = {
-  'PK 비교': ['약물 농도 비교', '건강한 사람이나 환자에게 투여해 몸속 약물 농도가 오리지널과 같은지 봅니다 (주로 1상)'],
-  '효능 비교': ['치료 효과 비교', '환자에게 투여해 치료 효과와 안전성이 오리지널과 같은지 봅니다 (주로 3상)'],
-  '교체 투여': ['바꿔 써도 되는지 확인', '오리지널을 쓰던 환자를 바이오시밀러로 바꿔도 괜찮은지 봅니다'],
-  '실사용·관찰': ['출시 후 실제 사용 관찰', '이미 팔리는 제품을 병원에서 쓰며 결과를 모읍니다'],
+  'PK 비교': ['약물 농도 비교', '체내 약물 농도의 오리지널 동등성 확인 (주로 1상)'],
+  '효능 비교': ['치료 효과 비교', '치료 효과·안전성의 오리지널 동등성 확인 (주로 3상)'],
+  '교체 투여': ['교체 투여 확인', '오리지널 투여 환자의 바이오시밀러 전환 안전성 확인'],
+  '실사용·관찰': ['실사용 관찰', '출시 제품의 병원 실사용 결과 수집'],
   '기타': ['기타', ''],
 };
 const kindLabel = k => KIND[k]?.[0] ?? k;
 const phase = p => p.map(x => PHASE[x] ?? x).filter(Boolean).join('·') || '-';
+
+// 증감 표기: 상승 ▲ 빨강, 하락 ▼ 파랑 (국내 관례)
+function Delta({ d }) {
+  if (!d) return <span className="tabular-nums text-slate-500">변동 없음</span>;
+  return <span className={cn('tabular-nums font-medium', d > 0 ? 'text-red-600' : 'text-blue-600')}>{d > 0 ? '▲' : '▼'} {fmt(Math.abs(d))}건</span>;
+}
 
 function SectionHead({ id, no, title, desc }) {
   return (
@@ -106,7 +112,7 @@ function Heatmap({ targets, years, onPick, picked }) {
       </table>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-slate-600">
         <span className="flex items-center gap-1.5">적음 {STEPS.map(c => <span key={c} className="inline-block size-3 rounded-[3px]" style={{ background: c }} />)} 많음</span>
-        <span>칸 숫자 = 그해 ClinicalTrials.gov에 처음 등록된 시험 수. 성분을 누르면 아래 목록이 그 성분으로 바뀝니다.</span>
+        <span>칸 숫자: 해당 연도 ClinicalTrials.gov 최초 등록 임상 수. 성분 클릭 시 하단 목록 필터 적용</span>
       </div>
       {hover && (
         <div className="pointer-events-none absolute right-2 top-0 rounded-md bg-slate-900 px-2.5 py-1.5 text-[13px] text-white shadow-md">
@@ -142,7 +148,7 @@ function StudyTable({ studies, targets, inn, setInn, isNew }) {
       <CardHeader className="gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <CardTitle className="flex items-center gap-2"><Table2 className="size-4 text-teal-600" aria-hidden />임상 목록</CardTitle>
-          <CardDescription className="mt-1.5">등록일이 최근인 순서입니다. 행을 누르면 대상 질환, 목표 환자 수, 시험 국가를 볼 수 있습니다.</CardDescription>
+          <CardDescription className="mt-1.5">등록일 최신순 · 행 클릭 시 질환·환자 수·국가 표시 · 시험명은 영문 원문</CardDescription>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select value={inn} onChange={e => { setInn(e.target.value); setLimit(15); }} aria-label="성분 선택"
@@ -158,13 +164,13 @@ function StudyTable({ studies, targets, inn, setInn, isNew }) {
           ]} />
           <div className="relative w-full sm:w-60">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" aria-hidden />
-            <Input value={q} onChange={e => setQ(e.target.value)} placeholder="개발 코드, 스폰서, 질환 검색" className="pl-8" aria-label="임상 목록 검색" />
+            <Input value={q} onChange={e => setQ(e.target.value)} placeholder="개발 코드·개발사·질환 검색" className="pl-8" aria-label="임상 목록 검색" />
           </div>
         </div>
       </CardHeader>
       <CardContent className="px-2 sm:px-5">
         <Table>
-          <THead><TR className="hover:bg-transparent"><TH className="w-[104px]">등록일</TH><TH>시험</TH><TH className="hidden md:table-cell">스폰서</TH><TH className="hidden sm:table-cell">단계</TH><TH className="text-right">상태</TH></TR></THead>
+          <THead><TR className="hover:bg-transparent"><TH className="w-[104px]">등록일</TH><TH>시험</TH><TH className="hidden md:table-cell">개발사</TH><TH className="hidden sm:table-cell">단계</TH><TH className="text-right">상태</TH></TR></THead>
           <TBody>
             {list.slice(0, limit).map(s => (
               <Fragment key={s.id}>
@@ -197,17 +203,17 @@ function StudyTable({ studies, targets, inn, setInn, isNew }) {
                         ['대상 질환', s.conditions.join(', ')], ['목표 환자 수', s.enroll ? `${fmt(s.enroll)}명` : null],
                         ['시작일', dot(s.start)], ['1차 종료(예정)일', dot(s.pcd)],
                         ['시험 국가', s.countries.length ? `${s.countries.slice(0, 5).join(', ')}${s.countries.length > 5 ? ` 외 ${s.countries.length - 5}개국` : ''}` : null],
-                        ['마지막 갱신', dot(s.updated)], ['이 화면에서 처음 확인', s.firstSeen ? dot(s.firstSeen) : '수집 시작 전부터 있음'], ['등록 번호', s.id],
+                        ['최종 갱신일', dot(s.updated)], ['최초 수집일', s.firstSeen ? dot(s.firstSeen) : '수집 시작 이전 등록'], ['등록 번호', s.id],
                       ]} />
                       <a href={s.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-medium text-teal-700 hover:underline">
-                        ClinicalTrials.gov에서 원문 보기<ExternalLink className="size-3.5" aria-hidden />
+                        ClinicalTrials.gov 원문 보기<ExternalLink className="size-3.5" aria-hidden />
                       </a>
                     </td>
                   </tr>
                 )}
               </Fragment>
             ))}
-            {!list.length && <TR><TD colSpan={5} className="py-10 text-center text-slate-500">해당하는 시험이 없습니다.</TD></TR>}
+            {!list.length && <TR><TD colSpan={5} className="py-10 text-center text-slate-500">조건에 맞는 임상이 없습니다. 성분이나 상태 필터를 변경해 보세요.</TD></TR>}
           </TBody>
         </Table>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[13.5px] text-slate-600">
@@ -225,12 +231,12 @@ function Events({ events, byId, since, ko }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><History className="size-4 text-teal-600" aria-hidden />바뀐 점 기록</CardTitle>
-        <CardDescription>매일 수집 결과를 전날과 비교해 새로 잡힌 시험과 상태가 바뀐 시험을 남깁니다. 기록 시작일은 {dot(since)}입니다.</CardDescription>
+        <CardTitle className="flex items-center gap-2"><History className="size-4 text-teal-600" aria-hidden />변경 기록</CardTitle>
+        <CardDescription>전일 대비 신규·상태 변경 임상 · 기록 시작 {dot(since)}</CardDescription>
       </CardHeader>
       <CardContent>
         {!events.length ? (
-          <p className="rounded-lg bg-slate-50 px-4 py-6 text-center text-[14px] text-slate-600">아직 감지된 변화가 없습니다. 매일 오전 9시에 다시 확인합니다.</p>
+          <p className="rounded-lg bg-slate-50 px-4 py-6 text-center text-[14px] text-slate-600">최근 변경 내역이 없습니다. 매일 09:00(KST) 자동 갱신</p>
         ) : (
           <ul className="divide-y divide-slate-100">
             {events.slice(0, 20).map((e, i) => {
@@ -240,7 +246,7 @@ function Events({ events, byId, since, ko }) {
                   <span className="w-[84px] shrink-0 tabular-nums text-slate-500">{dot(e.date)}</span>
                   <span className="min-w-0 flex-1">
                     {e.type === 'new'
-                      ? <><Badge variant="new">새로 잡힘</Badge> <span className="text-slate-700">{s.inns.map(x => ko[x]).join(', ')}</span></>
+                      ? <><Badge variant="new">신규</Badge> <span className="text-slate-700">{s.inns.map(x => ko[x]).join(', ')}</span></>
                       : <span className="inline-flex flex-wrap items-center gap-1"><StatusBadge s={e.from} />→<StatusBadge s={e.to} /></span>}
                     <a href={s.url} target="_blank" rel="noreferrer" className="mt-0.5 block truncate text-slate-900 hover:underline">{s.codes[0] ? `${s.codes[0]} · ` : ''}{s.title}</a>
                   </span>
@@ -256,10 +262,10 @@ function Events({ events, byId, since, ko }) {
 }
 
 const TERMS = [
-  ['바이오시밀러', '특허가 끝난 바이오 의약품(오리지널)과 효과·안전성이 같다는 것을 시험으로 증명한 의약품. 합성 의약품의 제네릭과 비슷한 개념입니다.'],
-  ['오리지널', '처음 개발된 제품. 예: 인플릭시맙 성분의 오리지널은 Remicade입니다.'],
-  ['임상 1상·3상', '1상은 적은 인원으로 약물 농도와 안전성을, 3상은 많은 환자로 치료 효과를 확인하는 단계입니다.'],
-  ['개발 코드', '제품 이름이 정해지기 전 회사가 붙이는 이름. 예: CT-P13, SB27, AVT32'],
+  ['바이오시밀러', '특허 만료 바이오 의약품(오리지널)과 효과·안전성 동등성을 임상으로 입증한 의약품. 합성 의약품의 제네릭과 유사한 개념'],
+  ['오리지널', '최초 개발 제품. 예: 인플릭시맙 성분의 오리지널 Remicade'],
+  ['임상 1상·3상', '1상: 소규모 인원 대상 약물 농도·안전성 확인 / 3상: 대규모 환자 대상 치료 효과 확인'],
+  ['개발 코드', '제품명 확정 전 개발사 부여 명칭. 예: CT-P13, SB27, AVT32'],
 ];
 
 function Summary({ D, recent, prevYear, topActive, ko }) {
@@ -267,20 +273,20 @@ function Summary({ D, recent, prevYear, topActive, ko }) {
   const latest = studies[0];
   const todayEvents = events.filter(e => e.date >= addDays(meta.today, -7)).length;
   const lines = [
-    <>지금 진행 중인 바이오시밀러 시험은 <b>{fmt(meta.active)}건</b>이고, 가장 많은 성분은 <b>{topActive.ko}</b>(오리지널 {topActive.ref}) <b>{fmt(topActive.active)}건</b>입니다.</>,
-    <>최근 1년 동안 새로 등록된 시험은 <b>{fmt(recent)}건</b>으로, 그 전 1년({fmt(prevYear)}건)보다 {recent > prevYear ? '늘었습니다' : recent < prevYear ? '줄었습니다' : '같습니다'}.</>,
-    latest && <>가장 최근 등록은 {dot(latest.posted)}, <b>{latest.sponsor}</b>의 {latest.inns.map(i => ko[i]).join('·')} 시험({kindLabel(latest.kind)})입니다.</>,
-    <>최근 7일 동안 바뀐 점은 <b>{fmt(todayEvents)}건</b>입니다{todayEvents ? '. 아래 "어제와 달라진 점"에서 확인하세요.' : '.'}</>,
+    <><span className="text-slate-500">진행 중 임상</span> <b>{fmt(meta.active)}건</b> · 최다 성분 {topActive.ko}({topActive.ref}) {fmt(topActive.active)}건</>,
+    <><span className="text-slate-500">최근 1년 신규 등록</span> <b>{fmt(recent)}건</b> · 직전 1년 대비 <Delta d={recent - prevYear} /></>,
+    latest && <><span className="text-slate-500">최근 등록</span> {dot(latest.posted)} · {latest.sponsor} · {latest.inns.map(i => ko[i]).join('·')} · {kindLabel(latest.kind)}</>,
+    <><span className="text-slate-500">최근 7일 변경</span> <b>{fmt(todayEvents)}건</b></>,
   ].filter(Boolean);
   return (
     <Card className="mt-4 p-5">
-      <h2 className="flex items-center gap-2 text-[16px] font-semibold"><ListChecks className="size-4 text-teal-700" aria-hidden />한눈에 보기</h2>
+      <h2 className="flex items-center gap-2 text-[16px] font-semibold"><ListChecks className="size-4 text-teal-700" aria-hidden />핵심 요약</h2>
       <ul className="mt-3 grid gap-2 text-[15px] leading-relaxed text-slate-700">
         {lines.map((l, i) => <li key={i} className="flex gap-2"><span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-teal-600" /><span className="min-w-0">{l}</span></li>)}
       </ul>
       <details className="group mt-4 border-t border-slate-100 pt-3">
         <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[14px] font-medium text-slate-700 hover:text-slate-900">
-          <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />처음 보는 분을 위한 용어 풀이
+          <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />용어 설명
         </summary>
         <dl className="mt-3 grid gap-3 text-[14px] sm:grid-cols-2">
           {TERMS.map(([k, v]) => <div key={k}><dt className="font-semibold text-slate-900">{k}</dt><dd className="mt-0.5 text-slate-600">{v}</dd></div>)}
@@ -297,8 +303,8 @@ function Domestic({ dom, targets }) {
     <div className="grid gap-4 lg:grid-cols-5">
       <Card className="lg:col-span-2">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Landmark className="size-4 text-teal-700" aria-hidden />성분별 국내 허가</CardTitle>
-          <CardDescription>지금 판매 허가가 유효한 품목 수입니다. 용량이 다르면 품목이 따로 잡힙니다.</CardDescription>
+          <CardTitle className="flex items-center gap-2"><Landmark className="size-4 text-teal-700" aria-hidden />성분별 국내 허가 (단위: 품목)</CardTitle>
+          <CardDescription>허가 유효 품목 기준 · 용량별 별도 집계 · 회사 단위: 개사</CardDescription>
         </CardHeader>
         <CardContent className="px-2 sm:px-5">
           <Table>
@@ -318,8 +324,8 @@ function Domestic({ dom, targets }) {
       </Card>
       <Card className="lg:col-span-3">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><CalendarPlus className="size-4 text-teal-700" aria-hidden />최근 국내 허가 품목</CardTitle>
-          <CardDescription>허가일이 최근인 순서입니다. 영문 제품명이 오리지널 이름과 같으면 오리지널로 표시했습니다.</CardDescription>
+          <CardTitle className="flex items-center gap-2"><CalendarPlus className="size-4 text-teal-700" aria-hidden />최근 국내 허가</CardTitle>
+          <CardDescription>허가일 최신순 · 영문 제품명이 오리지널명과 일치 시 오리지널 표시</CardDescription>
         </CardHeader>
         <CardContent className="px-2 sm:px-5">
           <ul className="divide-y divide-slate-100">
@@ -332,7 +338,7 @@ function Domestic({ dom, targets }) {
                 </span>
                 <span className="flex gap-1">
                   <Badge variant="outline">{targets.find(t => t.inn === it.inn)?.ko}</Badge>
-                  <Badge variant={it.original ? 'secondary' : 'info'}>{it.original ? '오리지널' : '바이오시밀러 등'}</Badge>
+                  <Badge variant={it.original ? 'secondary' : 'info'}>{it.original ? '오리지널' : '오리지널 외'}</Badge>
                 </span>
               </li>
             ))}
@@ -340,7 +346,7 @@ function Domestic({ dom, targets }) {
           {limit < dom.items.length && (
             <button type="button" onClick={() => setLimit(limit + 20)} className="mt-3 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-[13.5px] font-medium text-slate-700 shadow-xs hover:bg-slate-50">20건 더 보기</button>
           )}
-          <p className="mt-3 px-1 text-[13px] text-slate-500">출처: 식품의약품안전처 의약품 제품 허가정보 (공공데이터포털) · {kstTime(dom.fetchedAt)} 기준</p>
+          <p className="mt-3 px-1 text-[13px] text-slate-500">출처: 식품의약품안전처 의약품 제품 허가정보(공공데이터포털) · {kstTime(dom.fetchedAt)} 기준</p>
         </CardContent>
       </Card>
     </div>
@@ -365,12 +371,12 @@ export default function Dashboard({ D }) {
         <div>
           <div className="flex items-center gap-2 text-[14px] font-medium text-teal-700"><Radar className="size-4" aria-hidden />공개 데이터 자동 수집 · 개인 포트폴리오</div>
           <h1 className="mt-1.5 text-[28px] font-bold tracking-tight sm:text-[32px]">바이오시밀러 임상 레이더</h1>
-          <p className="mt-2 max-w-2xl text-[15.5px] text-slate-600">항체 의약품 성분 {targets.length}개를 두고, 전 세계에서 어떤 바이오시밀러 임상이 새로 등록되고 끝나는지 매일 모아 보여 줍니다.</p>
+          <p className="mt-2 max-w-2xl text-[15.5px] text-slate-600">항체 의약품 {targets.length}개 성분의 글로벌 바이오시밀러 임상·국내 허가 현황 (매일 자동 갱신)</p>
         </div>
         <div className="shrink-0 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[13.5px] shadow-sm">
           <div className="flex items-center gap-1.5 text-slate-600"><CloudDownload className="size-3.5" aria-hidden />데이터 기준</div>
           <div className="mt-0.5 font-semibold tabular-nums">{kstTime(meta.fetchedAt)} (KST)</div>
-          <div className="text-slate-500">{meta.source} · 매일 09:00 확인</div>
+          <div className="text-slate-500">ClinicalTrials.gov · 식약처 · 매일 09:00 갱신</div>
         </div>
       </header>
 
@@ -378,10 +384,11 @@ export default function Dashboard({ D }) {
         <div className="flex gap-3">
           <Info className="mt-0.5 size-4 shrink-0 text-teal-600" aria-hidden />
           <div className="text-[14.5px] leading-relaxed text-slate-700">
-            <b className="text-slate-900">만든 이유</b><br />
-            회사에서 식품 법령·안전 이슈를 매일 모아 담당자에게 메일로 보내는 자동화를 3년 넘게 운영했습니다. 담당자가 사이트를 하나씩 열어 보던 일을 대신하는 일이었습니다.
-            바이오시밀러 개발에서는 경쟁 제품의 임상 진행 상황이 그런 정보라고 보고, 같은 방식을 ClinicalTrials.gov 공개 데이터에 적용해 처음부터 만들었습니다.
-            경쟁사 동향을 챙겨야 하는 사업개발·허가 담당자가 사이트를 일일이 검색하지 않고 이 화면 하나로 확인하는 상황을 생각했습니다.
+            <dl className="grid gap-1.5 sm:grid-cols-[88px_1fr]">
+              <dt className="font-semibold text-slate-900">제작 배경</dt><dd>식품 법령·안전 이슈 자동 수집·메일링 3년 이상 운영 경험을 바이오시밀러 경쟁 동향 모니터링에 적용</dd>
+              <dt className="font-semibold text-slate-900">대상 사용자</dt><dd>경쟁 제품 동향을 확인하는 사업개발·허가 담당자</dd>
+              <dt className="font-semibold text-slate-900">해결 과제</dt><dd>사이트별 수동 검색을 매일 자동 수집·변경 감지로 대체</dd>
+            </dl>
           </div>
         </div>
       </Card>
@@ -389,41 +396,41 @@ export default function Dashboard({ D }) {
       <Summary D={D} recent={recent} prevYear={prevYear} topActive={topActive} ko={ko} />
 
       <section className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="요약">
-        <Kpi icon={Pill} label="추적 성분" value={targets.length} unit="개" foot="오리지널 제품 기준 항체·융합단백질" />
-        <Kpi icon={FlaskConical} label="바이오시밀러 관련 임상" value={meta.total} foot={`성분 ${targets.length}개 합계, 중복 제외`} />
-        <Kpi icon={Activity} label="진행 중" value={meta.active} foot={topActive ? `가장 많은 성분: ${topActive.ko} ${fmt(topActive.active)}건` : ''} />
-        <Kpi icon={CalendarPlus} label="최근 1년 새 등록" value={recent} foot={`그 전 1년은 ${fmt(prevYear)}건`} />
+        <Kpi icon={Pill} label="추적 성분" value={targets.length} unit="개" foot="항체·융합단백질 의약품" />
+        <Kpi icon={FlaskConical} label="바이오시밀러 임상 (누적)" value={meta.total} foot={`${targets.length}개 성분 합계 · 중복 제외`} />
+        <Kpi icon={Activity} label="진행 중 임상" value={meta.active} foot={topActive ? `최다 성분 ${topActive.ko} ${fmt(topActive.active)}건` : ''} />
+        <Kpi icon={CalendarPlus} label="최근 1년 신규 등록" value={recent} foot={<>직전 1년 {fmt(prevYear)}건 · <Delta d={recent - prevYear} /></>} />
       </section>
 
       <section className="mt-10">
-        <SectionHead id="map" no="01" title="어떤 약의 바이오시밀러가 언제 많이 개발됐나" desc="해마다 새로 시작된 바이오시밀러 시험 수입니다. 색이 진할수록 많습니다. 오리지널 약의 특허 만료가 다가오면 그 성분에 시험이 몰립니다." />
+        <SectionHead id="map" no="01" title="성분별 연도별 임상 등록" desc="연도별 신규 등록 임상 수 (단위: 건) · 색이 진할수록 많음 · 오리지널 특허 만료 시점 전후 등록 집중" />
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><Grid3x3 className="size-4 text-teal-600" aria-hidden />성분 × 등록 연도</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><Grid3x3 className="size-4 text-teal-600" aria-hidden />성분 × 등록 연도 (단위: 건)</CardTitle></CardHeader>
           <CardContent><Heatmap targets={targets} years={years} onPick={pick} picked={inn} /></CardContent>
         </Card>
       </section>
 
       {D.domestic && (
         <section className="mt-10">
-          <SectionHead id="kr" no="02" title="국내에서는 얼마나 허가됐나" desc={`식약처에 허가된 같은 성분 제품입니다. 해외 임상이 끝나면 몇 년 안에 이 목록에 새 제품이 생깁니다. 정상 허가 품목 ${fmt(D.domestic.total)}건.`} />
+          <SectionHead id="kr" no="02" title="국내 허가 품목" desc={`식약처 허가 유효 품목 ${fmt(D.domestic.total)}개 · 동일 성분 오리지널 포함 · 해외 임상 완료 후 국내 허가로 이어지는 흐름 확인`} />
           <Domestic dom={D.domestic} targets={targets} />
         </section>
       )}
 
       <section className="mt-10">
-        <SectionHead id="who" no={D.domestic ? '03' : '02'} title="누가, 어느 단계까지 와 있나" desc="지금 진행 중인 시험을 맡은 회사·기관과, 전체 시험이 어느 단계인지입니다. 단계는 시험 제목을 보고 자동으로 나눈 것이라 참고용입니다." />
+        <SectionHead id="who" no={D.domestic ? '03' : '02'} title="개발사·개발 단계" desc="진행 중 임상의 개발사 및 전체 임상의 단계 분포 · 단계는 시험명 기준 자동 분류(참고용)" />
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Building2 className="size-4 text-teal-600" aria-hidden />진행 중 시험이 많은 개발 회사·기관</CardTitle>
-              <CardDescription>상위 {sponsors.length}곳, 진행 중 {fmt(meta.active)}건 기준</CardDescription>
+              <CardTitle className="flex items-center gap-2"><Building2 className="size-4 text-teal-600" aria-hidden />진행 중 임상 상위 개발사 (단위: 건)</CardTitle>
+              <CardDescription>상위 {sponsors.length}곳 · 진행 중 {fmt(meta.active)}건 기준</CardDescription>
             </CardHeader>
             <CardContent><HBars items={sponsors.map(s => ({ name: s.name, n: s.n }))} color={TRIAL} total={meta.active} /></CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><GitCompareArrows className="size-4 text-teal-600" aria-hidden />시험 유형</CardTitle>
-              <CardDescription>보통 약물 농도 비교 → 치료 효과 비교 → 출시 → 실제 사용 관찰 순서로 진행됩니다</CardDescription>
+              <CardTitle className="flex items-center gap-2"><GitCompareArrows className="size-4 text-teal-600" aria-hidden />임상 단계 분포 (단위: 건)</CardTitle>
+              <CardDescription>일반적 순서: 약물 농도 비교 → 치료 효과 비교 → 출시 → 실사용 관찰</CardDescription>
             </CardHeader>
             <CardContent>
               <HBars items={kinds.map(k => ({ name: kindLabel(k.name), n: k.n }))} color={TRIAL} total={meta.total} />
@@ -436,24 +443,24 @@ export default function Dashboard({ D }) {
       </section>
 
       <section className="mt-10">
-        <SectionHead id="changes" no={D.domestic ? '04' : '03'} title="어제와 달라진 점" desc="담당자가 매일 확인할 부분입니다. 새 시험이 생기거나, 모집이 끝나거나, 시험이 중단되면 여기에 남습니다." />
+        <SectionHead id="changes" no={D.domestic ? '04' : '03'} title="일일 변경 내역" desc="신규 등록·모집 종료·중단 등 전일 대비 변경 사항 · 담당자 일일 확인 영역" />
         <Events events={events} byId={byId} since={meta.trackingSince} ko={ko} />
       </section>
 
       <section className="mt-10">
-        <SectionHead id="list" no={D.domestic ? '05' : '04'} title="시험 하나씩 보기" desc="시험 이름은 등록된 영어 원문 그대로입니다. 행을 누르면 질환, 환자 수, 국가 같은 세부 내용이 나옵니다." />
+        <SectionHead id="list" no={D.domestic ? '05' : '04'} title="임상 상세 목록" />
         <StudyTable studies={studies} targets={targets} inn={inn} setInn={setInn} isNew={isNew} />
       </section>
 
       <section className="mt-10">
-        <SectionHead id="how" no={D.domestic ? '06' : '05'} title="어떻게 돌아가나" />
+        <SectionHead id="how" no={D.domestic ? '06' : '05'} title="자동화 구조" />
         <Card className="p-5">
           <ol className="grid gap-4 sm:grid-cols-4">
             {[
-              [CloudDownload, '수집', `GitHub Actions가 매일 09:00(KST) ClinicalTrials.gov에서 바이오시밀러 시험을, 식약처 공공데이터에서 국내 허가 품목을 받습니다.`],
-              [ListChecks, '검증', '바이오시밀러를 병용약으로만 쓴 항암 시험 등은 규칙으로 거르고, 규칙이 놓친 건은 직접 확인해 사유와 함께 제외 목록에 남깁니다. 건수가 30% 넘게 줄면 화면을 바꾸지 않고 멈춥니다.'],
-              [GitCompareArrows, '변경 감지', '전날 기록과 비교해 새로 잡힌 시험과 상태가 바뀐 시험을 남깁니다.'],
-              [Rocket, '배포', '바뀐 날에만 커밋하고, Vercel이 정적 페이지로 다시 만듭니다. 방문할 때 API를 부르지 않습니다.'],
+              [CloudDownload, '수집', '매일 09:00(KST) GitHub Actions 실행 · ClinicalTrials.gov 임상, 식약처 국내 허가 데이터 수집'],
+              [ListChecks, '검증', '비관련 임상(병용약 사용 항암 시험 등) 규칙 기반 제외 · 규칙 누락 건은 사유 포함 수동 제외 목록 관리 · 전일 대비 30% 이상 감소 시 갱신 중단'],
+              [GitCompareArrows, '변경 감지', '전일 기록 대비 신규 임상·상태 변경 자동 기록'],
+              [Rocket, '배포', '변경 발생일에만 커밋 · Vercel 정적 페이지 자동 재배포 · 방문 시 API 호출 없음'],
             ].map(([Icon, t, d], i) => (
               <li key={t} className="text-[14px]">
                 <div className="flex items-center gap-2 font-semibold"><span className="grid size-6 place-items-center rounded-md bg-teal-50 text-[12px] tabular-nums text-teal-700">{i + 1}</span><Icon className="size-4 text-slate-500" aria-hidden />{t}</div>
@@ -462,8 +469,8 @@ export default function Dashboard({ D }) {
             ))}
           </ol>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-slate-100 pt-4 text-[13.5px] text-slate-600">
-            <span>이번 수집: 받은 <b className="tabular-nums text-slate-900">{fmt(meta.received)}</b>건 → 관련 <b className="tabular-nums text-slate-900">{fmt(meta.total)}</b>건 · 형식 오류로 제외 <b className="tabular-nums text-slate-900">{fmt(meta.dropped)}</b>건</span>
-            <span>마지막 화면 갱신 {kstTime(meta.builtAt)}</span>
+            <span>최근 수집: 수신 <b className="tabular-nums text-slate-900">{fmt(meta.received)}</b>건 → 관련 <b className="tabular-nums text-slate-900">{fmt(meta.total)}</b>건 · 형식 오류 제외 <b className="tabular-nums text-slate-900">{fmt(meta.dropped)}</b>건</span>
+            <span>화면 갱신 {kstTime(meta.builtAt)}</span>
           </div>
           {meta.warnings.length > 0 && (
             <ul className="mt-3 grid gap-1 text-[13.5px] text-amber-800">
@@ -474,8 +481,8 @@ export default function Dashboard({ D }) {
       </section>
 
       <footer className="mt-10 border-t border-slate-200 pt-5 text-[13px] leading-relaxed text-slate-500">
-        ClinicalTrials.gov 공개 데이터로 만든 개인 포트폴리오이며 특정 기업과 관계가 없습니다. 검색어로 모은 결과라 바이오시밀러와 직접 관련 없는 시험이 섞이거나 빠진 시험이 있을 수 있습니다.
-        검색 조건: (성분명 또는 오리지널 제품명) AND ({meta.term}). 받은 {fmt(meta.received)}건 중 제목·중재약·요약을 보고 바이오시밀러 시험이 아닌 {fmt(meta.offTopic)}건을 뺐습니다.
+        ClinicalTrials.gov·식약처 공개 데이터 기반 개인 포트폴리오 · 특정 기업과 무관 · 검색어 기반 수집 특성상 일부 비관련 임상 포함 또는 누락 가능.
+        검색 조건: (성분명 OR 오리지널 제품명) AND ({meta.term}) · 수신 {fmt(meta.received)}건 중 비관련 {fmt(meta.offTopic)}건 제외 ·
         {' '}<a href={meta.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-slate-700">API 문서</a>
       </footer>
     </main>
