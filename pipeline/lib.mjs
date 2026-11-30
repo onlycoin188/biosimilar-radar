@@ -12,20 +12,20 @@ export const OUT_FILE = path.join(ROOT, 'public/data/dashboard.json');
 // 추적 대상: 바이오시밀러 개발이 활발한 항체·융합단백질 의약품 성분 14개
 // (ko: 화면 표시용 한글 성분명, ref: 오리지널 제품명)
 export const TARGETS = [
-  { inn: 'infliximab', ko: '인플릭시맙', ref: 'Remicade' },
-  { inn: 'adalimumab', ko: '아달리무맙', ref: 'Humira' },
-  { inn: 'rituximab', ko: '리툭시맙', ref: 'Rituxan' },
-  { inn: 'trastuzumab', ko: '트라스투주맙', ref: 'Herceptin' },
-  { inn: 'bevacizumab', ko: '베바시주맙', ref: 'Avastin' },
-  { inn: 'ustekinumab', ko: '우스테키누맙', ref: 'Stelara' },
-  { inn: 'denosumab', ko: '데노수맙', ref: 'Prolia·Xgeva' },
-  { inn: 'aflibercept', ko: '애플리버셉트', ref: 'Eylea' },
-  { inn: 'omalizumab', ko: '오말리주맙', ref: 'Xolair' },
-  { inn: 'tocilizumab', ko: '토실리주맙', ref: 'Actemra' },
-  { inn: 'golimumab', ko: '골리무맙', ref: 'Simponi' },
-  { inn: 'ocrelizumab', ko: '오크렐리주맙', ref: 'Ocrevus' },
-  { inn: 'pembrolizumab', ko: '펨브롤리주맙', ref: 'Keytruda' },
-  { inn: 'secukinumab', ko: '세쿠키누맙', ref: 'Cosentyx' },
+  { inn: 'infliximab', ko: '인플릭시맙', ref: 'Remicade', brands: ['Remicade'] },
+  { inn: 'adalimumab', ko: '아달리무맙', ref: 'Humira', brands: ['Humira'] },
+  { inn: 'rituximab', ko: '리툭시맙', ref: 'Rituxan', brands: ['Rituxan', 'MabThera'] },
+  { inn: 'trastuzumab', ko: '트라스투주맙', ref: 'Herceptin', brands: ['Herceptin'] },
+  { inn: 'bevacizumab', ko: '베바시주맙', ref: 'Avastin', brands: ['Avastin'] },
+  { inn: 'ustekinumab', ko: '우스테키누맙', ref: 'Stelara', brands: ['Stelara'] },
+  { inn: 'denosumab', ko: '데노수맙', ref: 'Prolia·Xgeva', brands: ['Prolia', 'Xgeva'] },
+  { inn: 'aflibercept', ko: '애플리버셉트', ref: 'Eylea', brands: ['Eylea'] },
+  { inn: 'omalizumab', ko: '오말리주맙', ref: 'Xolair', brands: ['Xolair'] },
+  { inn: 'tocilizumab', ko: '토실리주맙', ref: 'Actemra', brands: ['Actemra', 'RoActemra'] },
+  { inn: 'golimumab', ko: '골리무맙', ref: 'Simponi', brands: ['Simponi'] },
+  { inn: 'ocrelizumab', ko: '오크렐리주맙', ref: 'Ocrevus', brands: ['Ocrevus'] },
+  { inn: 'pembrolizumab', ko: '펨브롤리주맙', ref: 'Keytruda', brands: ['Keytruda'] },
+  { inn: 'secukinumab', ko: '세쿠키누맙', ref: 'Cosentyx', brands: ['Cosentyx'] },
 ];
 
 // ClinicalTrials.gov API v2 (인증키 없음). 한 페이지 최대 1,000건.

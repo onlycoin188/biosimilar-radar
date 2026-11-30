@@ -24,7 +24,7 @@ function devCodes(texts) {
   for (const t of texts) {
     for (const m of String(t ?? '').matchAll(/\b([A-Z]{1,5}(?:[- ]?[A-Z]{1,2})?[- ]?\d{2,8}[A-Z]?\d?)\b/g)) {
       const c = m[1].replace(/\s+/g, ' ').trim();
-      if (NOT_CODE.has(c.toUpperCase()) || /^(NCT|EUDRACT|PHASE)/i.test(c) || /^\d/.test(c)) continue;
+      if (NOT_CODE.has(c.toUpperCase()) || /^(CD|F-?|IL-?)\d+$/i.test(c) || /^(NCT|EUDRACT|PHASE)/i.test(c) || /^\d/.test(c)) continue;
       out.add(c);
     }
   }
@@ -45,6 +45,7 @@ const VALID_STATUS = new Set([...ACTIVE, 'COMPLETED', 'TERMINATED', 'WITHDRAWN',
 // 관련성 규칙: 항암 병용 시험처럼 "biosimilar"가 약물 별칭에만 들어간 시험을 빼기 위한 것
 const BIO = /biosimilar|biosimilarity|similar biotherapeutic/i;
 const COMPARE = /compar|equivalen|similar|pharmacokinetic|versus|\bvs\b|switch|interchangeab|bioequivalen/i;
+const BRANDS = new RegExp(`\\b(${TARGETS.flatMap(t => t.brands).join('|')})\\b`, 'i');
 let dropped = 0, offTopic = 0, noInn = 0;
 const studies = [];
 for (let { inns, study } of raw.rows) {
@@ -57,10 +58,13 @@ for (let { inns, study } of raw.rows) {
   const summary = p.descriptionModule?.briefSummary ?? '';
   const ivNames = ivs.map(i => i.name);
   const ivCodes = devCodes(ivNames);
-  const relevant = BIO.test(head) || (ivCodes.length && COMPARE.test(head)) || (BIO.test(summary) && (ivCodes.length || COMPARE.test(head)));
+  // (1) 제목에 바이오시밀러가 있거나 (2) 중재약 개발 코드가 제목에 나오고 비교·오리지널 언급이 있거나 (3) 요약에 바이오시밀러가 있고 제목에 개발 코드나 오리지널 제품명이 있을 때만 남깁니다
+  const codeInHead = ivCodes.some(c => head.toUpperCase().includes(c.toUpperCase()));
+  const brandInHead = BRANDS.test(head);
+  const relevant = BIO.test(head) || (codeInHead && (COMPARE.test(head) || brandInHead)) || (BIO.test(summary) && (codeInHead || brandInHead));
   if (!relevant) { offTopic++; continue; }
   const hay = `${head} ${summary} ${ivNames.join(' ')} ${ivs.flatMap(i => i.otherNames ?? []).join(' ')}`.toLowerCase();
-  inns = inns.filter(i => hay.includes(i));
+  inns = inns.filter(i => hay.includes(i) || TARGETS.find(t => t.inn === i).brands.some(b => hay.includes(b.toLowerCase())));
   if (!inns.length) { noInn++; continue; }
   const s = {
     id,
