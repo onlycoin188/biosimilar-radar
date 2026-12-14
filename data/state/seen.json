@@ -760,7 +760,17 @@
   "NCT01419665": {
    "first": null,
    "status": "COMPLETED"
+  },
+  "NCT07991880": {
+   "first": "2026-12-15",
+   "status": "NOT_YET_RECRUITING"
   }
  },
- "events": []
+ "events": [
+  {
+   "date": "2026-12-15",
+   "id": "NCT07991880",
+   "type": "new"
+  }
+ ]
 }
